@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MUST AI — The Future Starts Here.</title>
+<style>
+:root{--bg:#05060f;--bg2:#0b0e22;--fg:#e6e8f5;--mut:#8a90b0;--bd:rgba(255,255,255,.12);--card:rgba(255,255,255,.04);--a:#3b82f6;--b:#8b5cf6;--code:#0a0d1e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f6f7fd;--bg2:#fff;--fg:#14172e;--mut:#5b6180;--bd:rgba(0,0,0,.12);--card:rgba(0,0,0,.03);--code:#eef0fa}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
+button,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 0,rgba(59,130,246,.3),transparent 70%),radial-gradient(40% 40% at 85% 15%,rgba(139,92,246,.22),transparent 70%)}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--bd);overflow-x:auto}
+nav b{display:flex;align-items:center;gap:8px;margin-inline-end:auto;white-space:nowrap}
+nav a{padding:7px 12px;border-radius:99px;color:var(--mut);text-decoration:none;font-size:14px;white-space:nowrap}nav a.on{background:var(--card);color:var(--fg);border:1px solid var(--bd)}
+.v{display:none;position:relative}.v.on{display:block}
+.grad{background:linear-gradient(90deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{border:0;border-radius:99px;padding:13px 28px;font-weight:600;color:#fff;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 0 36px rgba(99,102,241,.45);text-decoration:none;display:inline-block}
+.btn2{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 14px}
+.hero{max-width:820px;margin:0 auto;padding:56px 18px 28px;text-align:center}
+.hero svg{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-12px)}}
+.hero small{letter-spacing:.3em;color:#7ab0ff;font-size:12px}.hero h1{font-size:clamp(32px,7vw,58px);margin:14px 0}.hero p{color:var(--mut);font-size:17px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));max-width:1000px;margin:0 auto;padding:12px 18px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;text-align:start}.card h3{margin:6px 0}.card p{color:var(--mut);font-size:14px;margin:0}
+button.card:hover{border-color:var(--a)}button.card:disabled{opacity:.5;cursor:not-allowed}
+.wrap{max-width:900px;margin:0 auto;padding:18px}
+#chat{display:flex;height:calc(100vh - 56px)}
+#side{width:260px;border-inline-end:1px solid var(--bd);background:var(--bg2);padding:10px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+#side .it{display:flex;justify-content:space-between;gap:6px;padding:8px 10px;border-radius:8px;font-size:14px;cursor:pointer}#side .it.on,#side .it:hover{background:var(--card)}
+#main{flex:1;display:flex;flex-direction:column;min-width:0}#msgs{flex:1;overflow-y:auto;padding:18px}
+.m{max-width:760px;margin:0 auto 16px;line-height:1.7}.m.u{text-align:end}.m.u>div{display:inline-block;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;padding:8px 14px;border-radius:16px;text-align:start}
+.m small{display:block;color:var(--mut);font-size:12px;margin-top:4px}.m small button{background:none;border:0;color:var(--mut);padding:2px 6px}
+.cb{margin:10px 0;border:1px solid var(--bd);border-radius:12px;background:var(--code);overflow:hidden;direction:ltr;text-align:left}.ch{display:flex;justify-content:space-between;padding:4px 10px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--bd)}.ch button{background:none;border:0;color:var(--mut)}
+pre{margin:0;padding:12px;overflow-x:auto;font-size:13px}code{background:var(--code);padding:1px 5px;border-radius:5px}pre code{padding:0}
+#bar{padding:12px;border-top:1px solid var(--bd)}#bar div{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:flex-end;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:8px}
+textarea{flex:1;background:transparent;border:0;outline:0;resize:none;max-height:140px;padding:6px}
+.send{border:0;border-radius:12px;width:42px;height:42px;color:#fff;background:linear-gradient(90deg,var(--a),var(--b))}.send.stop{background:#ef4444}
+.dots span{display:inline-block;width:8px;height:8px;margin:0 2px;border-radius:50%;background:var(--a);animation:bl 1.2s infinite}.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}@keyframes bl{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.err,.note{border-radius:12px;padding:10px 14px;margin:10px auto;max-width:760px;font-size:14px}.err{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);color:#f87171}.note{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.35)}
+.tp textarea{width:100%;min-height:130px;border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:12px}.out{margin-top:14px;padding:14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);line-height:1.7;min-height:50px}
+select{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;margin-inline-end:6px}
+#mb{display:none}
+@media(max-width:760px){#side{position:fixed;z-index:6;top:56px;bottom:0;inset-inline-start:0;transform:translateX(-105%);transition:.2s}[dir=rtl] #side{transform:translateX(105%)}#side.open{transform:none}#mb{display:inline-block}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<nav>
+ <b><svg width="28" height="28" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="g" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="#0b0e22" stroke="url(#g)" stroke-width="1.5"/><path d="M11 35V13l13 14 13-14v22" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>MUST AI</b>
+ <a href="#home" data-i="home"></a><a href="#chat" data-i="chat"></a><a href="#tools" data-i="tools"></a><a href="#settings" data-i="settings"></a>
+</nav>
+
+<section class="v" id="v-home">
+ <div class="hero">
+  <svg width="88" height="88" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#0b0e22" stroke="url(#g)" stroke-width="1.5"/><path d="M11 35V13l13 14 13-14v22" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><small data-i="tag"></small></div>
+  <h1><span data-i="h1a"></span> <span class="grad" data-i="h1b"></span></h1>
+  <p data-i="desc"></p><br>
+  <a class="btn" href="#chat" data-i="start"></a>
+ </div>
+ <div class="grid">
+  <div class="card">💬<h3 data-i="f1t"></h3><p data-i="f1d"></p></div>
+  <div class="card">🌍<h3 data-i="f2t"></h3><p data-i="f2d"></p></div>
+  <div class="card">🧰<h3 data-i="f3t"></h3><p data-i="f3d"></p></div>
+  <div class="card">🔒<h3 data-i="f4t"></h3><p data-i="f4d"></p></div>
+ </div>
+ <p style="text-align:center;color:var(--mut);font-size:13px;padding-bottom:30px">© 2026 MUST AI · Iraq</p>
+</section>
+
+<section class="v" id="v-chat">
+ <div id="chat">
+  <aside id="side"><button class="btn2" id="nc" data-i="newchat"></button><div id="list"></div></aside>
+  <div id="main">
+   <div id="msgs"></div>
+   <div id="bar"><div><button class="btn2" id="mb">☰</button><textarea id="in" rows="1" dir="auto"></textarea><button class="send" id="go">➤</button></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="v" id="v-tools">
+ <div class="wrap"><h2 data-i="tools"></h2><div id="tg" class="grid" style="padding:0"></div>
+  <div id="tp" class="tp" hidden>
+   <h3 id="tt"></h3><div id="tx"></div>
+   <textarea id="ti" dir="auto"></textarea><br><br>
+   <button class="btn" id="tr" style="padding:11px 26px" data-i="run"></button>
+   <div class="out" id="to" dir="auto"></div>
+  </div>
+ </div>
+</section>
+
+<section class="v" id="v-settings">
+ <div class="wrap">
+  <h2 data-i="settings"></h2>
+  <div class="card"><h3 data-i="lang"></h3><button class="btn2" data-l="en">English</button> <button class="btn2" data-l="ar">العربية</button></div><br>
+  <div class="card"><h3 data-i="theme"></h3><button class="btn2" data-t="dark" data-i="dark"></button> <button class="btn2" data-t="light" data-i="light"></button></div><br>
+  <div class="card"><h3 data-i="kt"></h3><p data-i="kd"></p><br><input id="ky" type="password" dir="ltr" autocomplete="off" placeholder="AIza..." style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg2);color:var(--fg)"><br><br><p data-i="ms"></p><input id="md" dir="ltr" placeholder="gemini-3.5-flash-lite" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg2);color:var(--fg)"><br><br><button class="btn2" id="ksv" data-i="sv"></button></div><br>
+  <div class="card"><h3 data-i="data"></h3><p data-i="datad"></p><br><button class="btn2" id="clr" data-i="clear"></button></div><br>
+  <div class="card"><h3 data-i="status"></h3><p data-i="statusd"></p></div>
+ </div>
+</section>
+
+<script>
+const T={en:{home:"Home",chat:"Chat",tools:"AI Tools",settings:"Settings",tag:"THE FUTURE STARTS HERE.",h1a:"Meet Your New",h1b:"AI Assistant.",desc:"MUST AI is an Iraqi-built assistant that writes, translates, codes and explains in Arabic and English.",start:"Start Chatting",f1t:"Real AI chat",f1d:"Streaming answers, markdown, code copy, stop and regenerate.",f2t:"Arabic and English",f2d:"Full right-to-left Arabic layout and language switching.",f3t:"9 working tools",f3d:"Writer, translator, summarizer, coder, study and more.",f4t:"Free and private",f4d:"No signup and no API key. Chats stay in your browser.",newchat:"+ New chat",ph:"Message MUST AI...",run:"Run",copy:"Copy",copied:"Copied",regen:"Regenerate",hello:"How can I help you today?",lang:"Language",theme:"Theme",dark:"Dark",light:"Light",data:"Your data",datad:"Conversations are stored only in this browser.",clear:"Delete all conversations",status:"Honest status",statusd:"Real AI works through Claude’s built-in free sample feature inside claude.ai. Image generation and accounts need external paid services and are not included.",na:"Needs an external image API. Not available for free here.",net:"Cannot reach Google. This page must be opened from a normal website or browser, not a file preview.",kt:"Free AI key (Google Gemini)",kd:"Paste a free key from aistudio.google.com. It is saved only in this browser and sent only to Google.",ms:"Model name",sv:"Save",saved:"Saved",nokey:"Add your free Gemini key in Settings first.",badkey:"Key rejected. Check the key in Settings.",badmodel:"Model not found. Change the model name in Settings.",unavail:"No AI connected. Open Settings and add your free Gemini key.",denied:"Access was denied. Reload and allow it to use the AI.",rate:"Too many requests. Wait a moment and try again.",fail:"Something went wrong. Please try again.",empty:"Type something first.",tgt:"Translate to",think:"Thinking..."},
+ar:{home:"الرئيسية",chat:"الدردشة",tools:"أدوات الذكاء",settings:"الإعدادات",tag:"المستقبل يبدأ من هنا.",h1a:"تعرّف على",h1b:"مساعدك الذكي الجديد.",desc:"ميست إيه آي مساعد عراقي يكتب ويترجم ويبرمج ويشرح بالعربية والإنكليزية.",start:"ابدأ المحادثة",f1t:"دردشة ذكاء حقيقية",f1d:"ردود متدفقة وماركداون ونسخ الأكواد وإيقاف وإعادة التوليد.",f2t:"عربي وإنكليزي",f2d:"واجهة عربية كاملة من اليمين لليسار مع تبديل اللغة.",f3t:"9 أدوات تعمل",f3d:"كاتب ومترجم وملخّص ومبرمج ومساعد دراسة وغيرها.",f4t:"مجاني وخاص",f4d:"بدون تسجيل وبدون مفتاح API. المحادثات تبقى في متصفحك.",newchat:"+ محادثة جديدة",ph:"اكتب رسالة...",run:"تشغيل",copy:"نسخ",copied:"تم النسخ",regen:"إعادة التوليد",hello:"شلون أگدر أساعدك اليوم؟",lang:"اللغة",theme:"المظهر",dark:"داكن",light:"فاتح",data:"بياناتك",datad:"المحادثات تُحفظ في هذا المتصفح فقط.",clear:"حذف كل المحادثات",status:"الحالة بصراحة",statusd:"الذكاء الحقيقي يعمل عبر ميزة Claude المجانية المدمجة داخل claude.ai. توليد الصور والحسابات تحتاج خدمات خارجية مدفوعة وغير مشمولة.",na:"يحتاج واجهة صور خارجية. غير متاح مجاناً هنا.",net:"ما أگدر أوصل لـ Google. لازم تفتح الصفحة من موقع أو متصفح عادي، مو من معاينة ملف.",kt:"مفتاح ذكاء مجاني (Google Gemini)",kd:"الصق مفتاحاً مجانياً من aistudio.google.com. يُحفظ في هذا المتصفح فقط ويُرسل إلى Google فقط.",ms:"اسم النموذج",sv:"حفظ",saved:"تم الحفظ",nokey:"أضف مفتاح Gemini المجاني من الإعدادات أولاً.",badkey:"المفتاح مرفوض. تحقق منه في الإعدادات.",badmodel:"النموذج غير موجود. غيّر اسمه في الإعدادات.",unavail:"لا يوجد ذكاء متصل. افتح الإعدادات وأضف مفتاح Gemini المجاني.",denied:"تم رفض الإذن. أعد التحميل واسمح باستخدام الذكاء.",rate:"طلبات كثيرة. انتظر قليلاً وحاول مجدداً.",fail:"حدث خطأ. حاول مرة أخرى.",empty:"اكتب شيئاً أولاً.",tgt:"الترجمة إلى",think:"جاري التفكير..."}};
+const SYS="You are MUST AI, an assistant built in Iraq. Reply in the user’s language. You understand Modern Standard Arabic and Iraqi dialect. Use markdown and fenced code blocks when useful.";
+const TOOLS=[
+["gen","✍️",["Text Generator","مولّد النصوص"],"Write high-quality text for the following request."],
+["tr","🌐",["Translator","المترجم"],"Translate the input text into the target language. Output only the translation."],
+["sum","📝",["Summarizer","الملخّص"],"Summarize the input concisely with key points."],
+["wr","🖋️",["Writing Assistant","مساعد الكتابة"],"Improve the grammar, clarity and tone of the input. Keep its language. Then list the main changes."],
+["code","💻",["Coding Assistant","مساعد البرمجة"],"Help with this coding request. Give working code in fenced blocks and a short explanation."],
+["doc","📄",["Document Analyzer","محلل المستندات"],"Analyze this pasted document: main points, risks, and action items."],
+["study","🎓",["Study Assistant","مساعد الدراسة"],"Explain this topic simply, then write 5 quiz questions with answers."],
+["idea","💡",["Brainstorming","العصف الذهني"],"Give 10 creative, specific ideas for this topic."],
+["mail","✉️",["Email Writer","كاتب الرسائل"],"Write a professional email (with subject) for this request."],
+["img","🎨",["Image Generator","مولّد الصور"],"",1]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const sv=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},ld=k=>{try{return localStorage.getItem(k)}catch{return null}};
+let lang=ld("m-lang")||"en",theme=ld("m-theme")||"dark",S=null,ac=null,busy=false,tool=null,chats=[],cur=null;
+const t=k=>T[lang][k];
+function md(x){return x.split("```").map((p,i)=>{if(i%2){const n=p.indexOf("\n"),l=n<0?"":p.slice(0,n).trim(),c=n<0?"":p.slice(n+1);return `<div class="cb"><div class="ch"><span>${esc(l||"code")}</span><button data-copy>${t("copy")}</button></div><pre><code>${esc(c)}</code></pre></div>`}
+return esc(p).replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/^#{1,3} (.*)$/gm,"<b>$1</b>").replace(/^[-*] /gm,"• ").replace(/\n/g,"<br>")}).join("")}
+async function getS(){if(S)return S;try{S=await window.claude?.use("sample")}catch{}return S}
+function errMsg(e){if(e&&e.code==="net")return t("net");if(e&&e.code==="fail"&&e.status)return t("fail")+" ("+e.status+")";if(e&&e.code==="nokey")return t("nokey");if(e&&e.code==="badkey")return t("badkey");if(e&&e.code==="badmodel")return t("badmodel");return e&&e.code==="unavailable"?t("unavail"):e&&e.code==="not_granted"?t("denied"):e&&e.code==="rate_limited"?t("rate"):t("fail")}
+async function askG(msgs,onText,signal){const k=ld("m-key"),m=ld("m-model")||"gemini-3.5-flash-lite";
+let r;try{r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(m)+":streamGenerateContent?alt=sse",{method:"POST",signal,headers:{"Content-Type":"application/json","x-goog-api-key":k},body:JSON.stringify({contents:msgs.map(x=>({role:x.role==="assistant"?"model":"user",parts:[{text:x.content}]}))})})}catch(e){if(e&&e.name==="AbortError")throw e;throw{code:"net"}}
+if(!r.ok)throw{code:r.status===429?"rate_limited":r.status===404?"badmodel":(r.status===400||r.status===401||r.status===403)?"badkey":"fail",status:r.status};
+const rd=r.body.getReader(),dc=new TextDecoder();let buf="",acc="";
+for(;;){const{done,value}=await rd.read();if(done)break;buf+=dc.decode(value,{stream:true});const ls=buf.split("\n");buf=ls.pop();for(const l of ls){if(!l.startsWith("data:"))continue;try{const p=JSON.parse(l.slice(5)).candidates?.[0]?.content?.parts;if(p){acc+=p.map(z=>z.text||"").join("");onText(acc)}}catch{}}}}
+async function ask(msgs,onText,signal){if(ld("m-key"))return askG(msgs,onText,signal);const s=await getS();if(!s)throw{code:"unavailable"};return s(msgs,{onText:({text})=>onText(text),signal,cache:false})}
+function apply(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.documentElement.dataset.theme=theme;
+$$("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));$("#in").placeholder=t("ph");drawTools();drawChat();if(tool)openTool(tool)}
+function route(){const h=(location.hash||"#home").slice(1);const id=["home","chat","tools","settings"].includes(h)?h:"home";
+$$(".v").forEach(e=>e.classList.toggle("on",e.id==="v-"+id));$$("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+id));$("#side").classList.remove("open")}
+addEventListener("hashchange",route);
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(b){try{await navigator.clipboard.writeText(b.closest(".cb").querySelector("pre").textContent);b.textContent=t("copied");setTimeout(()=>b.textContent=t("copy"),1200)}catch{}}
+const l=e.target.closest("[data-l]");if(l){lang=l.dataset.l;sv("m-lang",lang);apply()}const th=e.target.closest("[data-t]");if(th){theme=th.dataset.t;sv("m-theme",theme);apply()}});
+$("#ky").value=ld("m-key")||"";$("#md").value=ld("m-model")||"";$("#ksv").onclick=()=>{sv("m-key",$("#ky").value.trim());sv("m-model",$("#md").value.trim());$("#ksv").textContent=t("saved");setTimeout(()=>$("#ksv").textContent=t("sv"),1200)};
+$("#clr").onclick=()=>{chats=[];cur=null;sv("m-chats","[]");newChat()};
+/* ---- chat ---- */
+function save(){sv("m-chats",JSON.stringify(chats))}
+function newChat(){const c={id:Date.now()+"",title:"…",m:[]};chats.unshift(c);cur=c.id;save();drawChat();$("#side").classList.remove("open")}
+const active=()=>chats.find(c=>c.id===cur);
+function drawChat(){const c=active();if(!c)return;
+$("#list").innerHTML=chats.map(x=>`<div class="it ${x.id===cur?"on":""}" data-id="${x.id}"><span>${esc(x.title)}</span><span data-del="${x.id}">✕</span></div>`).join("");
+const last=c.m.length-1;
+$("#msgs").innerHTML=(c.m.length?"":`<div style="text-align:center;padding-top:60px"><h2>${t("hello")}</h2></div>`)+c.m.map((m,i)=>m.r==="user"?`<div class="m u"><div dir="auto">${esc(m.c).replace(/\n/g,"<br>")}</div></div>`:
+`<div class="m" dir="auto">${m.c?md(m.c):`<span class="dots"><span></span><span></span><span></span></span>`}${m.c&&!busy?`<small>${new Date(m.t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})} <button data-cp="${i}">${t("copy")}</button>${i===last?`<button id="rg">${t("regen")}</button>`:""}</small>`:""}</div>`).join("")+(window._e?`<div class="err">${esc(window._e)}</div>`:"");
+$("#msgs").scrollTop=1e9;$("#go").textContent=busy?"■":"➤";$("#go").className="send"+(busy?" stop":"")}
+$("#list").onclick=e=>{const d=e.target.closest("[data-del]");if(d){chats=chats.filter(c=>c.id!==d.dataset.del);if(!chats.length)return newChat();if(cur===d.dataset.del)cur=chats[0].id;save();return drawChat()}
+const i=e.target.closest("[data-id]");if(i){cur=i.dataset.id;drawChat();$("#side").classList.remove("open")}};
+$("#msgs").onclick=async e=>{const c=e.target.closest("[data-cp]");if(c){try{await navigator.clipboard.writeText(active().m[+c.dataset.cp].c)}catch{}}if(e.target.id==="rg"&&!busy){const a=active();a.m.pop();run(a)}};
+async function run(c){busy=true;window._e="";c.m.push({r:"assistant",c:"",t:Date.now()});drawChat();ac=new AbortController();
+const hist=c.m.slice(0,-1).map((m,i)=>({role:m.r,content:i===0?SYS+"\n\n"+m.c:m.c}));
+try{await ask(hist,x=>{c.m[c.m.length-1].c=x;drawChat()},ac.signal)}catch(e){if(!(e&&(e.name==="AbortError"||e.code==="aborted")))window._e=errMsg(e)}
+finally{busy=false;const l=c.m[c.m.length-1];if(l&&!l.c)c.m.pop();save();drawChat()}}
+function send(){if(busy){ac&&ac.abort();return}const x=$("#in").value.trim();if(!x)return;const c=active();if(!c.m.length)c.title=x.slice(0,36);c.m.push({r:"user",c:x,t:Date.now()});$("#in").value="";run(c)}
+$("#go").onclick=send;$("#nc").onclick=newChat;$("#mb").onclick=()=>$("#side").classList.toggle("open");
+$("#in").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}};
+/* ---- tools ---- */
+function drawTools(){$("#tg").innerHTML=TOOLS.map(x=>`<button class="card" data-tool="${x[0]}" ${x[4]?"disabled":""}><div style="font-size:26px">${x[1]}</div><h3>${x[2][lang==="ar"?1:0]}</h3><p>${x[4]?t("na"):""}</p></button>`).join("")}
+$("#tg").onclick=e=>{const b=e.target.closest("[data-tool]");if(b&&!b.disabled)openTool(b.dataset.tool)};
+function openTool(id){tool=id;const x=TOOLS.find(y=>y[0]===id);$("#tp").hidden=false;$("#tt").textContent=x[1]+" "+x[2][lang==="ar"?1:0];
+$("#tx").innerHTML=id==="tr"?`<p>${t("tgt")} <select id="tl"><option>English</option><option>Arabic</option><option>Kurdish</option><option>French</option><option>Turkish</option><option>Persian</option></select></p>`:"";
+$("#tp").scrollIntoView({behavior:"smooth"})}
+$("#tr").onclick=async()=>{const x=TOOLS.find(y=>y[0]===tool),v=$("#ti").value.trim();if(!v){$("#to").textContent=t("empty");return}
+const tl=$("#tl");$("#to").innerHTML=`<span class="dots"><span></span><span></span><span></span></span>`;$("#tr").disabled=true;
+try{await ask([{role:"user",content:SYS+"\n\nTask: "+x[3]+(tl?"\nTarget language: "+tl.value:"")+"\n\nInput:\n"+v}],y=>$("#to").innerHTML=md(y))}catch(e){$("#to").innerHTML=`<span style="color:#f87171">${esc(errMsg(e))}</span>`}$("#tr").disabled=false};
+/* ---- init ---- */
+try{chats=JSON.parse(ld("m-chats")||"[]")}catch{chats=[]}
+if(chats.length)cur=chats[0].id;else newChat();
+apply();route();
+</script>
+</body>
+</html>
